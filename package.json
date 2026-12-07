@@ -1,0 +1,22 @@
+{
+  "name": "howard-smith-real-estate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Howard Smith Real Estate website, with Decap CMS and Netlify hosting.",
+  "type": "module",
+  "scripts": {
+    "dev": "eleventy --serve --port=8080",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check-site.mjs",
+    "verify": "npm run build && npm run check",
+    "import:wordpress": "node scripts/import-wordpress.mjs"
+  },
+  "engines": {
+    "node": ">=20.14.0"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "3.1.2",
+    "js-yaml": "4.1.1",
+    "sanitize-html": "2.17.0"
+  }
+}

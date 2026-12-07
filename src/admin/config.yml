@@ -1,0 +1,84 @@
+backend:
+  name: github
+  # Replace this after creating your GitHub repository. No secrets belong here.
+  repo: YOUR_GITHUB_USERNAME/howard-smith-real-estate
+  branch: main
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
+
+publish_mode: editorial_workflow
+site_url: https://howardsmithrealestate.com
+display_url: https://howardsmithrealestate.com
+media_folder: src/assets/images/uploads
+public_folder: /assets/images/uploads
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: '-'
+
+collections:
+  - name: posts
+    label: Blog posts
+    label_singular: Blog post
+    folder: src/posts
+    create: true
+    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    preview_path: '{{slug}}/'
+    summary: '{{title}} — {{date}}'
+    sortable_fields: [date, title, category]
+    view_filters:
+      - label: Housing reports
+        field: category
+        pattern: Housing reports
+      - label: Hidden posts
+        field: draft
+        pattern: true
+    fields:
+      - {label: Title, name: title, widget: string}
+      - label: Web address
+        name: slug
+        widget: string
+        hint: 'Lowercase words separated by hyphens, for example san-diego-housing-report-december-2026. Keep this unchanged after publishing to preserve links.'
+        pattern: ['^[^/\s?#]+$', 'Use a single URL segment without spaces, slashes, question marks, or hash signs.']
+      - {label: Publication date, name: date, widget: datetime, date_format: 'MMMM D, YYYY', time_format: 'h:mm A', hint: 'Publish when ready. A future date stays hidden until a build runs on or after that date; dates do not trigger builds automatically.'}
+      - {label: Last updated, name: updated, widget: datetime, required: false}
+      - {label: Short description, name: description, widget: text, hint: 'One or two sentences for article cards, search engines, and social sharing.'}
+      - {label: Topic, name: category, widget: select, options: [Housing reports, Real estate insights, Property archive], default: Housing reports}
+      - {label: Cover photo, name: image, widget: image, required: false, allow_multiple: false}
+      - {label: Photo description, name: imageAlt, widget: string, required: false, hint: 'Describe the photo for visitors using a screen reader.'}
+      - {label: Hide from website, name: draft, widget: boolean, default: false, hint: 'Leave off for published posts. Use the Draft status to work privately before publishing.'}
+      - {label: Article, name: body, widget: markdown, hint: 'Write in the rich text editor. Add headings, links, photos, and tables as needed.'}
+
+  - name: pages
+    label: Website pages
+    label_singular: Page
+    folder: src/pages
+    create: false
+    delete: false
+    fields:
+      - {label: Page name, name: title, widget: string}
+      - {label: Headline, name: heading, widget: string, required: false}
+      - {label: Web address, name: permalink, widget: hidden}
+      - {label: Search description, name: description, widget: text}
+      - {label: Photo, name: image, widget: image, required: false}
+      - {label: Photo description, name: imageAlt, widget: string, required: false}
+      - {label: Content, name: body, widget: markdown}
+
+  - name: settings
+    label: Business details
+    files:
+      - label: Contact and social profiles
+        name: site
+        file: src/_data/site.json
+        fields:
+          - {label: Business name, name: name, widget: string}
+          - {label: Website URL, name: url, widget: string}
+          - {label: Website description, name: description, widget: text}
+          - {label: Phone, name: phone, widget: string}
+          - {label: Phone link, name: phoneHref, widget: string, hint: 'International format, such as +16194170774'}
+          - {label: Email, name: email, widget: string}
+          - {label: License number, name: license, widget: string}
+          - {label: Brokerage, name: brokerage, widget: string}
+          - {label: Facebook, name: facebook, widget: string}
+          - {label: Instagram, name: instagram, widget: string}
+          - {label: LinkedIn, name: linkedin, widget: string}

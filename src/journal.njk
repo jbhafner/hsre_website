@@ -1,0 +1,15 @@
+---
+layout: layouts/base.njk
+title: The journal
+description: Monthly San Diego housing reports, real estate insights, and stories from Howard Smith. Browse the complete article archive by topic and year.
+permalink: /san-diego-real-estate-news/
+---
+<section class="journal-hero"><div class="container"><p class="eyebrow">THE LOCAL PERSPECTIVE</p><h1>The San Diego <em>journal.</em></h1><p>Monthly market reports, practical guidance, and a closer look at the neighborhoods we call home.</p></div></section>
+<section class="container journal-content" data-journal>
+  <div class="journal-filters"><div><label for="post-search">Find an article</label><input type="search" id="post-search" placeholder="Search by title or month…" autocomplete="off"></div><div><label for="post-category">Topic</label><select id="post-category"><option value="">All topics</option><option>Housing reports</option><option>Real estate insights</option><option>Property archive</option></select></div><div><label for="post-year">Year</label><select id="post-year"><option value="">All years</option></select></div></div>
+  <p class="journal-status" data-results-status role="status" aria-live="polite">{{ collections.posts | length }} articles in the journal</p>
+  <div class="post-grid">{% for post in collections.posts %}{% include 'components/post-card.njk' %}{% endfor %}<div class="empty-state" data-empty hidden><h2>No articles found.</h2><p>Try another title, topic, or year.</p><button class="button" type="button" data-reset-filters>Clear filters</button></div></div>
+  <div class="load-more-wrap"><button class="button" type="button" data-load-more hidden>Load more articles</button></div>
+  <noscript><p>All articles are shown. Enable JavaScript to search and filter the archive.</p></noscript>
+</section>
+{% include 'components/contact-band.njk' %}

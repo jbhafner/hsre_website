@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} | {% endif %}{{ site.name }}</title>
+  <meta name="description" content="{{ description or site.description }}">
+  <link rel="canonical" href="{{ page.url | absolute(site.url) }}">
+  <meta property="og:type" content="{{ 'article' if isPost else 'website' }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ title or site.name }}">
+  <meta property="og:description" content="{{ description or site.description }}">
+  <meta property="og:url" content="{{ page.url | absolute(site.url) }}">
+  <meta property="og:image" content="{{ (image or images.hero) | absolute(site.url) }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#142e41">
+  {% if noindex %}<meta name="robots" content="noindex, follow">{% endif %}
+  <link rel="icon" href="{{ images.favicon }}" type="image/png">
+  <link rel="alternate" type="application/rss+xml" title="Howard Smith Real Estate Journal" href="/feed.xml">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script defer src="/assets/js/site.js"></script>
+  {% if page.url == '/' %}<link rel="preload" as="image" href="{{ images.hero }}">{% endif %}
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","name":{{ site.name | json | safe }},"url":{{ site.url | json | safe }},"telephone":{{ site.phoneHref | json | safe }},"email":{{ site.email | json | safe }},"image":{{ images.howard | absolute(site.url) | json | safe }},"areaServed":["Kensington, San Diego","Talmadge, San Diego","San Diego, California"]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="utility-bar"><div class="container utility-inner"><span>KENSINGTON · TALMADGE · SAN DIEGO</span><a href="tel:{{ site.phoneHref }}">Let’s talk <span class="utility-phone">{{ site.phone }}</span></a></div></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Howard Smith Real Estate home"><img src="{{ images.logo }}" alt="Howard Smith Real Estate" width="784" height="184"></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav"><span class="menu-lines" aria-hidden="true"></span><span>Menu</span></button>
+      <nav id="primary-nav" aria-label="Main navigation">
+        {% for item in navigation %}<a href="{{ item.url }}" {% if page.url == item.url %}aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
+        <a class="button button-small" href="/contact/" {% if page.url == '/contact/' %}aria-current="page"{% endif %}>Let’s connect</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">{{ content | safe }}</main>
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand"><p class="wordmark">Howard Smith<span>REAL ESTATE</span></p><p>Good advice.<br> A place to call home.</p><a href="tel:{{ site.phoneHref }}">{{ site.phone }}</a><a href="mailto:{{ site.email }}">{{ site.email }}</a></div>
+      <div><h2>Explore</h2><a href="/kensington/">Kensington</a><a href="/talmadge/">Talmadge</a><a href="/buy-a-house-in-san-diego/">Buying a home</a><a href="/sell-my-home-san-diego/">Selling your home</a></div>
+      <div><h2>Stay connected</h2><a href="/meet-the-team/">Meet Howard</a><a href="/san-diego-real-estate-news/">The journal</a><a href="/contact/">Contact</a><div class="social-links"><a href="{{ site.instagram }}" target="_blank" rel="noopener noreferrer">Instagram</a><a href="{{ site.facebook }}" target="_blank" rel="noopener noreferrer">Facebook</a><a href="{{ site.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></div>
+      <div class="brokerage"><img src="{{ images.brokerage }}" width="1500" height="289" alt="{{ site.brokerage }}" loading="lazy"><p>{{ site.brokerage }}</p><p>DRE #{{ site.license }}</p><p class="equal-housing"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 11 12 3l10 8M5 9v12h14V9M9 12h6M9 16h6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg> Equal Housing Opportunity</p></div>
+    </div>
+    <div class="container footer-bottom"><span>© {{ currentYear }} {{ site.name }}</span><div><a href="/privacy-policy-2/">Privacy policy</a><a href="/terms-conditions/">Terms & conditions</a><a href="/admin/">Editor login</a></div></div>
+  </footer>
+</body>
+</html>

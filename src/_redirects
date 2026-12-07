@@ -1,0 +1,13 @@
+# Preserve common old navigation routes. Imported article URLs stay unchanged.
+/blog /san-diego-real-estate-news/ 301
+/journal /san-diego-real-estate-news/ 301
+/buying /buy-a-house-in-san-diego/ 301
+/selling /sell-my-home-san-diego/ 301
+/about /meet-the-team/ 301
+/team /meet-the-team/ 301
+/real-estate-news /san-diego-real-estate-news/ 301
+/privacy-policy /privacy-policy-2/ 301
+/feed /feed.xml 301
+/san-diego-real-estate-news/page/* /san-diego-real-estate-news/ 301
+/our-work / 301
+/new-listing-4706-norma-dr-san-diego-ca-92115/ /sold-4706-norma-dr-san-diego-ca-92115/ 301
