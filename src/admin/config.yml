@@ -1,14 +1,15 @@
 backend:
   name: github
-  # Replace this after creating your GitHub repository. No secrets belong here.
-  repo: YOUR_GITHUB_USERNAME/howard-smith-real-estate
+  # GitHub repository and Netlify OAuth host. No secrets belong here.
+  repo: jbhafner/hsre_website
   branch: main
   base_url: https://api.netlify.com
   auth_endpoint: auth
+  site_domain: howard-smith-real-estate-website.netlify.app
 
 publish_mode: editorial_workflow
-site_url: https://howardsmithrealestate.com
-display_url: https://howardsmithrealestate.com
+site_url: https://howard-smith-real-estate-website.netlify.app
+display_url: https://howard-smith-real-estate-website.netlify.app
 media_folder: src/assets/images/uploads
 public_folder: /assets/images/uploads
 slug:
